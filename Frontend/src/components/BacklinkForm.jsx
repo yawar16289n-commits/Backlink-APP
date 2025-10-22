@@ -1,19 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 
 function BacklinkForm({ onAdd, onUpdate, editing, currentBacklink }) {
   const [formData, setFormData] = useState({
-    projectName: '',
-    website: '',
-    url: '',
-    domainAuthority: '',
-    spamScore: '',
+    projectName: "",
+    website: "",
+    url: "",
+    domainAuthority: "",
+    spamScore: "",
   });
+
+  const [file, setFile] = useState(null);
+  const [uploadMessage, setUploadMessage] = useState("");
 
   useEffect(() => {
     if (editing && currentBacklink) {
       setFormData(currentBacklink);
     } else {
-      setFormData({ projectName: '', website: '', url: '', domainAuthority: '', spamScore: '' });
+      setFormData({
+        projectName: "",
+        website: "",
+        url: "",
+        domainAuthority: "",
+        spamScore: "",
+      });
     }
   }, [editing, currentBacklink]);
 
@@ -31,7 +40,13 @@ function BacklinkForm({ onAdd, onUpdate, editing, currentBacklink }) {
       onAdd(formData);
     }
 
-    setFormData({ projectName: '', website: '', url: '', domainAuthority: '', spamScore: '' });
+    setFormData({
+      projectName: "",
+      website: "",
+      url: "",
+      domainAuthority: "",
+      spamScore: "",
+    });
   };
 
   return (
@@ -88,8 +103,11 @@ function BacklinkForm({ onAdd, onUpdate, editing, currentBacklink }) {
           />
         </div>
         <div className="col-md-1 d-grid">
-          <button className={`btn ${editing ? 'btn-success' : 'btn-primary'}`} type="submit">
-            {editing ? 'Update' : 'Add'}
+          <button
+            className={`btn ${editing ? "btn-success" : "btn-primary"}`}
+            type="submit"
+          >
+            {editing ? "Update" : "Add"}
           </button>
         </div>
       </div>

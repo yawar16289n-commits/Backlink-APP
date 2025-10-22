@@ -3,6 +3,7 @@ import axios from "axios";
 import Navbar from "./components/Navbar";
 import BacklinkForm from "./components/BacklinkForm";
 import BacklinkTable from "./components/BacklinkTable";
+import FileUpload from "./components/FileUpload"; // 👈 NEW IMPORT
 
 function App() {
   const [backlinks, setBacklinks] = useState([]);
@@ -15,8 +16,13 @@ function App() {
   const API_URL = "http://127.0.0.1:5000/api/backlinks";
 
   // Fetch all backlinks from backend
+  const fetchBacklinks = async () => {
+    const res = await axios.get(API_URL);
+    setBacklinks(res.data);
+  };
+
   useEffect(() => {
-    axios.get(API_URL).then((res) => setBacklinks(res.data));
+    fetchBacklinks();
   }, []);
 
   // Add backlink
@@ -65,6 +71,10 @@ function App() {
     <div>
       <Navbar />
       <div className="container">
+        {/* 👇 File Upload Section */}
+        <FileUpload onUploadSuccess={fetchBacklinks} />
+
+        {/* 👇 Manual Add/Edit Form */}
         <BacklinkForm
           onAdd={addBacklink}
           onUpdate={updateBacklink}
@@ -72,6 +82,7 @@ function App() {
           currentBacklink={editing ? backlinks[currentIndex] : null}
         />
 
+        {/* 👇 Search Field */}
         <div className="mb-3">
           <input
             type="text"
@@ -85,12 +96,14 @@ function App() {
           />
         </div>
 
+        {/* 👇 Backlink Table */}
         <BacklinkTable
           backlinks={currentBacklinks}
           onDelete={(index) => deleteBacklink(backlinks[index].id)}
           onEdit={startEdit}
         />
 
+        {/* 👇 Pagination */}
         {totalPages > 1 && (
           <nav>
             <ul className="pagination justify-content-center">
